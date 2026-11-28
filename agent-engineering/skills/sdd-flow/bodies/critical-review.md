@@ -134,6 +134,10 @@ Your prompt carries the line `evals: on` or `evals: off` — whether the flow wi
 - [ ] **Stakeholder gaps** - Whose validated needs aren't addressed?
 - [ ] **Production issue coverage** - Which historical issues aren't prevented?
 
+### Panel Findings (when your prompt gives a PANEL-SPEC)
+
+- [ ] **Addressed means addressed** - For each HIGH and MEDIUM of the PANEL-SPEC that has a `Findings Addressed` entry, read the spec text it cites. One the spec does not really resolve is a finding here, naming the panel's finding. With `PANEL FIX: ran`, a HIGH or MEDIUM with no entry is unresolved too, unless the spec answers it. With `PANEL FIX: none`, skip this block: the fix that follows this review resolves them.
+
 ### Implementation Readiness Problems
 
 - [ ] **Underspecified behaviors** - What will implementers have to guess about?
@@ -143,9 +147,13 @@ Your prompt carries the line `evals: on` or `evals: off` — whether the flow wi
 
 ### Fix Check (only when your prompt says `FIX CHECK`)
 
-The spec was fixed after the reviews you are given. Do not review the whole spec again. For every HIGH and MEDIUM finding in the CRITICAL-SPEC and PANEL-SPEC documents, read its `Findings Addressed` entry and the spec text it cites, and decide: **resolved** (the spec now says what the finding asked for, and the change is a real edit — or, for a finding that something is *missing*, a deferral to a later tier that the brief and tier rules for spec fixes allow: the scope was absent, nothing the floor protects is deferred, and a case this tier can reach has its `FAIL-` entry), or **open** (no edit, an edit that does not answer it, or one that only moves the problem). Then read each changed passage once against the approved brief, the rest of the spec, and the gate blocks above that apply (Control Register; State model faithful — read **STATE_MODEL** §3 — when the brief or the spec has a state model; Evals with `evals: on`; Planned Call Graph with `tracing: on`): a contradiction, or a broken rule, that the fix introduced is a new finding, rated as in §3.
+The spec was fixed after the reviews you are given. Do not review the whole spec again. For every HIGH and MEDIUM finding in the CRITICAL-SPEC and PANEL-SPEC documents — and those of the `PRIOR CHECK` section, when your prompt names one — read its `Findings Addressed` entry and the spec text it cites, and decide: **resolved** (the spec now says what the finding asked for, and the change is a real edit — or, for a finding that something is *missing*, a deferral to a later tier that the brief and tier rules for spec fixes allow: the scope was absent, nothing the floor protects is deferred, and a case this tier can reach has its `FAIL-` entry), or **open** (no edit, an edit that does not answer it, or one that only moves the problem). Then read each changed passage once against the approved brief, the rest of the spec, and the gate blocks above that apply (Control Register; State model faithful — read **STATE_MODEL** §3 — when the brief or the spec has a state model; Evals with `evals: on`; Planned Call Graph with `tracing: on`): a contradiction, or a broken rule, that the fix introduced is a new finding, rated as in §3.
 
-Append `## Fix Check` to the CRITICAL-SPEC document. Its first line is exactly `CONFIRMED` (nothing HIGH or MEDIUM open or new) or `OPEN (<h> HIGH, <m> MEDIUM)`; then one line per finding checked — its ID, resolved or open, and why in one clause — and the new findings. Write nothing else.
+A finding with no entry, or whose entry is older than the owner's own edit of the spec, is decided by the spec as it now stands: the entry is a pointer, not a requirement.
+
+A `## Fix Check` section your prompt does not name as the prior check was left by a run that was cut off, or by a check before the owner changed the spec: take nothing from it, and leave it.
+
+Append `## Fix Check` to the CRITICAL-SPEC document. Its first line is exactly `CONFIRMED` (nothing HIGH or MEDIUM open or new) or `OPEN (<h> HIGH, <m> MEDIUM)`; then one line per finding checked — its ID, resolved or open, and why in one clause — and the new findings. When any MEDIUM is open or new, close with `### Carried to implementation`, one line per such MEDIUM: `- <id> | <the REQ, EDGE, FAIL, or other spec ids it concerns> — <what is wrong> — <what the code must do>`. Name at least one id the spec has — the nearest requirement when the finding is about something missing. The last part is one decision the implementer can build and test, inside the approved brief, never new scope. Write nothing else.
 
 ### Critical Questions
 

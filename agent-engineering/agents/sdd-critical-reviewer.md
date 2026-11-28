@@ -40,9 +40,9 @@ When your prompt is the Step 3c Stage 2 synthesis run, the per-domain specialist
 
 - **Any HIGH finding** → verdict `STOP AND RECONSIDER`.
 - **3+ MEDIUM findings OR any cross-domain MEDIUM (same issue flagged by 2+ specialists)** → verdict `REVISE BEFORE PROCEEDING`.
-- **Only LOW or none** → verdict `PROCEED`.
+- **Anything else** (at most two unrelated MEDIUM, only LOW, or none) → verdict `PROCEED`.
 
-The synthesis is the adversarial work — you're judging whether the specialist findings cohere into a credible halt signal or whether they reflect noise. That judgment is why you're at Opus.
+The synthesis is the adversarial work — you're judging whether the specialist findings cohere into a spec that needs fixing or whether they reflect noise. That judgment is why you're at Opus.
 
 ## Counter file + safety-net (when applicable)
 

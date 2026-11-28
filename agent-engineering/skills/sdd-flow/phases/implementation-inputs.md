@@ -24,6 +24,10 @@ All paths below are resolved absolute. SECURITY, SEVERITY, SPEC_READING, HOSTILE
 
 **STATE_MODEL** = `SKILL_ROOT/references/state-model.md` — a feature's state model and the reviews' State Check. No gate — the spec decides: passed in every cycle to every implementation spawn, the code review and the slice review (4b), the final check (4e.5), and every fix spawn. A spec with no `### State model` has none, and each of them does nothing for it. With one, the fix body's rule 4 applies.
 
+**OPEN_FINDINGS** = the CRITICAL-SPEC path, when the latest `## Spec Fix Check - ` line after the latest `Planning Phase - COMPLETE` is `OPEN` with 0 HIGH (`phases/planning.md` → 3e.5); otherwise it is not passed. Its last `## Fix Check` → `### Carried to implementation` lists spec findings the code must settle. Passed to every implementation spawn (per-slice 4a, the whole-feature implementer and each chunk) and to the slice review and the code review (4b), the final check (4e.5), and every fix spawn of Step 4.
+
+**TRIAL** = the early trial's `TRIAL.md`, from the latest `## Early Trial - PASSED` or `ACCEPTED` line after the latest `## Planning - Accepted`; with no such line it is not passed. It goes to every implementation spawn, which starts from its `## What worked` and copies no trial code unread.
+
 ### The two gates
 
 **The two gates.** The tracing gate and the evals gate are the `tracing:` and `evals:` parts of the latest `## Gates - ` line after the latest `Planning Phase - COMPLETE` in `progress.md` (`phases/planning.md` → 3c); a part that is missing, or a cycle with no such line, is `off`. Every implementation, code-review, final-check (4e.5), fix, and completion spawn of Step 4 is passed each gate as a line: `tracing: on|off`, `evals: on|off`. With a gate off, none of its inputs below is passed and the bodies do nothing about it.

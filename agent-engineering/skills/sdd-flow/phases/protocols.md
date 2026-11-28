@@ -7,7 +7,7 @@ The rare cases each have their own file, read only when the case happens:
 - `phases/rare/resume.md` — `/sdd-flow continue`: Session Resumption, Phase Detection Priority, and the resume rule of every halt block.
 - `phases/rare/handoff.md` — a subagent returns a "needs continuation" signal: the Mid-Phase Handoff.
 - `phases/rare/rotation.md` — `progress.md` exceeds ~500 lines, or the feature-completion rotation: Progress Rotation.
-- `phases/rare/replan.md` — the user asks for a re-plan at a slice pause.
+- `phases/rare/replan.md` — the user asks for a re-plan at a slice pause or the early-trial stop.
 - `phases/rare/next-tier.md` — `/sdd-flow --next-tier`.
 - `phases/rare/decomposition.md` — Step 0 finds the scope too large for one cycle.
 

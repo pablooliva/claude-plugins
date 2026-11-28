@@ -8,6 +8,8 @@ This is the last review of the feature, run after every fix has landed. It reads
 
 Always: `SCOPE = FEATURE`, `ITER = <k>`, the SPEC, the IMPLEMENTATION-PLAN, `BASE` (the commit the feature started from), **SDD_ROOT** (the records folder; `SDD` when your prompt names none; in a command write its value in its place, inside the same quotes), **SECURITY** (`references/security-verification.md`), **SEVERITY** (`references/severity.md`), **TEST_INTEGRITY**, **STATE_MODEL** (`references/state-model.md`), and the gate lines `tracing: on|off` and `evals: on|off`. With the `agent_security` gate open: **CATALOG** and the panel review `SDD/.records/reviews/PANEL-SPEC-*`. With `tracing: on`: **LENS**, **TRACING**, **OBS_RECORD**, **TRACE_TREE_SCRIPT**, and **TRACE_TREE** (a file named for this iteration). With `evals: on`: **EVALS**, **EVAL_TEMPLATES**, **OBS_RECORD**, the eval run line (`Eval run: …`), and **EVAL_RESULTS** when the run wrote results (your prompt says so in one line when it did not). `PREVIOUS REVIEW` on every round — on the first, the code review (Step 4b); on a later round, the final-check review before it — and on a later round also `SNAPSHOT` and `FIXED` (below).
 
+When your prompt gives **OPEN_FINDINGS**: each item of its last `### Carried to implementation` not marked `settled at 3g` whose ids the SPEC still holds must be settled in the code as the item says; one that is not is a finding, rated by SEVERITY, and the item decides where the SPEC's wording differs.
+
 If an input the gates call for is missing, return a failure to the orchestrator naming it. Do not list `SDD/` to find one.
 
 ## The four parts, in this order

@@ -40,7 +40,7 @@ The loop rules Wulf names, and where they hold:
 - **The evaluator is independent** — reviews on a different model family; a test is real only if it fails without
   its code; a failing eval case is fixed in the application, never by weakening the case; a review cannot change code.
 - **The signal says which way** — every finding names where (a file and line, a file, or `-`) and a severity.
-- **No convergence: cap the rounds and escalate** — fix loops stop after two rounds and go to the owner.
+- **No convergence: cap the rounds and escalate** — code fix loops stop after two rounds and go to the owner; the spec panel runs once, and only an open HIGH stops the spec review.
 - **Measuring the wrong thing** — the Test Integrity Lens and the final check's last look at the tests.
 
 ## What the defect ledger adds (feature 002)

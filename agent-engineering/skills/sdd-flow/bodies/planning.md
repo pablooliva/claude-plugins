@@ -19,6 +19,7 @@ Starting planning phase based on completed research.
 
 3. **Read the Design Brief:**
    - Read the design brief at the path in your prompt (`SDD/requirements/DESIGN-[###]-[feature-name].md`). Your prompt states its approved revision and tier. The user read and approved this document; the spec you write is held to it.
+   - On a re-plan your prompt also names the slice review or the early trial's `TRIAL.md` behind it. Read it as evidence for what the revised brief decided; it adds no scope of its own.
 
 4. **Read the Tier Standard and Tier Plan (tiered features only):**
    - When your prompt gives an approved tier of `1`, `2`, or `3`, read **TIERS** (the tier standard — tiers, the floor, the cut tests) and **TIER_PLAN** (what this feature's tiers contain, with its Deferred table) at the paths in your prompt.

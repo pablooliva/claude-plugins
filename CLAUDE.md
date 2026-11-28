@@ -54,7 +54,7 @@ agent-engineering/
 │   │   ├── phases/                 #   one chapter per step, read with SKILL.md (the ~6k-token core every step reads):
 │   │   │                           #   setup, research, design-gate, planning (+ planning-inputs.md), implementation-whole-feature
 │   │   │                           #   (4a), implementation-per-slice, end-of-feature (4b–4j) (+ implementation-inputs.md for all
-│   │   │                           #   three), protocols (errors); read only when needed: artifact-paths, model-routing, tier-mirror,
+│   │   │                           #   three), early-trial (before 4a, when the brief names a trial), protocols (errors); read only when needed: artifact-paths, model-routing, tier-mirror,
 │   │   │                           #   and rare/ (resume, handoff, rotation, replan, next-tier, decomposition). A step reads SKILL.md +
 │   │   │                           #   its chapter (+ inputs file) — by section, from the index each Step 4 chapter opens with — keep that under ~15k tokens; a rare case goes in rare/, not a chapter
 │   │   ├── bodies/                 #   complete instruction sets for spawned subagents (read by path);
@@ -159,7 +159,7 @@ agent-engineering/
 1. Commands are markdown files containing prompts; users invoke them via `/command-name`.
 2. Skills are invoked through the Skill tool when their description matches the task.
 3. SDD, PACE, and agent-engineering each register a `SubagentStop` hook that runs `hooks/log_subagent_call.py` to capture subagent transcripts. (If both `sdd` and `agent-engineering` are installed, subagent stops are logged twice — harmless duplicates.)
-4. Model routing (sdd commands): Research uses Opus; Planning/Implementation use Sonnet. pace's `continue` only recommends a model by work type. In `agent-engineering`'s `sdd-flow`, routing is carried by shipped agent frontmatter — `sdd-workhorse` and the `sdd-spec-*-specialist` agents are Sonnet; `sdd-critical-reviewer` is Opus. Two exceptions run `sdd-workhorse` with a per-spawn `opus` override: the design brief (Step 2.5) and the implementer (4a, whole-feature chunks and per-slice). A step handed off mid-way is finished by the agent type, with the override, that began it (`phases/rare/handoff.md`). As of 3.9.0 the review steps do not use that routing first: each is run on a second model family through its CLI (`skills/sdd-flow/references/second-model-review.md`), and the reviewer agents are the marked fallback.
+4. Model routing (sdd commands): Research uses Opus; Planning/Implementation use Sonnet. pace's `continue` only recommends a model by work type. In `agent-engineering`'s `sdd-flow`, routing is carried by shipped agent frontmatter — `sdd-workhorse` and the `sdd-spec-*-specialist` agents are Sonnet; `sdd-critical-reviewer` is Opus. These run `sdd-workhorse` with a per-spawn `opus` override: the design brief (Step 2.5), the spec (3a), every spec and code fix, the early trial, and the implementer (4a, whole-feature chunks and per-slice). A step handed off mid-way is finished by the agent type, with the override, that began it (`phases/rare/handoff.md`). As of 3.9.0 the review steps do not use that routing first: each is run on a second model family through its CLI (`skills/sdd-flow/references/second-model-review.md`), and the reviewer agents are the marked fallback.
 
 ## Development
 

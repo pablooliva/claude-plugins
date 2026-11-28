@@ -20,6 +20,7 @@ Read this when a spawn needs a path its phase chapter does not give. Every subag
 | Spec panel review | `SDD/.records/reviews/PANEL-SPEC-[feature-name]-[YYYYMMDD].md` | Panel synthesis (Stage 2) | Planning fix |
 | Spec critical review | `SDD/.records/reviews/CRITICAL-SPEC-[feature-name]-[YYYYMMDD].md` | Planning review | Planning fix |
 | ADRs / ADR index | `SDD/adr/NNNN-slug.md`, `SDD/adr/README.md` | adr-capture subagent | Future runs, humans |
+| Early trial | `SDD/.records/trial/[###]-[feature-name]/[YYYY-MM-DD_HH-MM-SS]/` — `TRIAL.md`, the script, its results | Early-trial subagent | Orchestrator, implementation spawns |
 | Implementation plan | `SDD/implementation/IMPLEMENTATION-PLAN-[###]-[feature-name]-[YYYY-MM-DD].md` | Implementation subagent | Code review, Completion |
 | Trace tree (tracing gate on) | `SDD/.records/reviews/TRACE-TREE-<SLICE-XXX\|FEATURE>-[feature-name]-[YYYYMMDD].md`, and `TRACE-TREE-FEATURE-[feature-name]-iter<N>-[YYYYMMDD].md` for the final check — the call tree a real run recorded, rendered by `scripts/trace-tree.py` | The review that runs the Tracing Lens (per-slice 4b, the feature code review 4b, and each 4e.5 final check) | The fix subagent that answers that review; the completion subagent (the last 4e.5 tree) |
 | Eval results (evals gate on) | `SDD/.records/reviews/EVAL-RESULTS-<SLICE-XXX\|FEATURE>-[feature-name]-iter<N>-[YYYYMMDD].md`, with a `.json` file of the same name beside it — what the model answered to each case in the run a review reads, written by the application's eval run | Orchestrator, by running the application's eval command before each review (per-slice 4b, the feature code review 4b, and each 4e.5 final check) | That review; the fix subagent that answers it; the completion subagent (the last 4e.5 run's results); the user at the commit checkpoint (4h), when the spec has a sign-off requirement |
@@ -50,7 +51,7 @@ SDD/
 │   └── summaries/IMPLEMENTATION-SUMMARY-*.md
 └── .records/                             # git-ignored: process records, never committed
     ├── .gitignore                        # the one line `*`
-    ├── {progress.md, progress-archive/, subagent-calls/, reviewer-calls/, counters/, compacted/, seen-before-*}
+    ├── {progress.md, progress-archive/, subagent-calls/, reviewer-calls/, counters/, compacted/, trial/, seen-before-*}
     └── reviews/
         ├── {PANEL-FINDINGS-*, PANEL-SPEC-*, CRITICAL-SPEC-*, REVIEW-*, REVIEW-SLICE-*,
         │    FINAL-CHECK-*, TRACE-TREE-*, EVAL-RESULTS-*}.md

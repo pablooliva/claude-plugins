@@ -43,7 +43,7 @@ Read the brief — the gate message is built from it, not from the subagent's re
 ## Awaiting Design Approval
 
 Brief: SDD/requirements/DESIGN-[###]-[feature-name].md (revision N)
-Re-plan: <no | yes — the slice review it follows: <review-path>>
+Re-plan: <no | yes — the slice review or early-trial record it follows: <path>>
 ```
 
 > **Design brief ready. No detailed planning happens until you approve it.**
@@ -54,6 +54,7 @@ Re-plan: <no | yes — the slice review it follows: <review-path>>
 > **Beyond the request — off unless you opt in:** [each Key decision whose `Beyond the request:` line says `off`: `D[n]` — today → with the change, from that line] — reply `opt in D[n]` to build one in this tier; `approve` and "use your recommendations" leave them all off. [Then, if any says `opted in`: `Opted in: D[n]`.] [Omit this line when the brief has no such decision — its `## Least sure about` says `Beyond the request: none`.]
 > **State model:** [the brief's state model at the end of `## How it will work`: `drawn — [the thing], [N] states, [M] allowed moves, [K] never — see the brief`, or its `not applicable — [reason]` line. Omit this line when the brief has neither.]
 > **Growth budget:** [the brief's three `## Growth budget` lines, on one line] — new files: [each path the table names as new]. Approving the brief approves this budget: when the finished feature adds more than one and a half times either line estimate, the flow stops before its final commit.
+> **Early trial:** [the brief's `## Early trial`: what is tried — calls and cost — passing — when to stop. Or its `None` line.] Approving the brief approves these calls; the trial runs before any code is built.
 > **Questions for you:** [Q1 — options — recommended (a)] · [Q2 …] [Or: "None."]
 > **Research review:** [one line: critical-review severity and whether findings were resolved] [· ADRs captured: [numbers] — only when an `## ADR Capture - Done` line that names any already follows the latest `## ADR Candidates` entry, as at a re-plan's gate. Otherwise omit this part.]
 > **Tracing foundation:** [the brief's `## Tracing foundation` line — only when the brief has that section. Otherwise omit this line.]
@@ -104,7 +105,7 @@ Pass the approved revision number and tier (`Design brief: revision N, approved,
 
 Spawn an **`agent-engineering:sdd-workhorse`** subagent, again with the model override `opus`:
 - **Body:** `bodies/design-brief.md` — its **Revision runs** section.
-- **Inputs:** the 2.5a inputs, the existing brief, and the user's reply **verbatim**.
+- **Inputs:** the 2.5a inputs, the existing brief, the user's reply **verbatim**, and on a re-plan the slice review or `TRIAL.md` it follows.
 - **Outputs:** updated brief and tier plan; updated RESEARCH document only if the reply showed it wrong on a point of fact; append `progress.md` (a new `## Design Brief - Drafted (revision N)` line).
 
 Then return to 2.5b. The loop has no cap — every round is requested by the user.

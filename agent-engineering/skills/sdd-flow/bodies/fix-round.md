@@ -10,6 +10,7 @@ Every input is a path or a line in your prompt; read nothing else to find one.
 - **`MODE: final-check`:** also **SECURITY**.
 - **`tracing: on`:** **TRACING**, **OBS_RECORD**, **TRACE_TREE_SCRIPT**, **LENS**, and **TRACE_TREE** — or one line saying the review wrote no trace tree; then work from the failure message in the review's finding.
 - **`evals: on`:** **EVALS**, **EVAL_TEMPLATES**, **OBS_RECORD**, the eval run line the review was given, and **EVAL_RESULTS** — or one line saying the run wrote none.
+- **OPEN_FINDINGS**, when your prompt gives it: its last `### Carried to implementation` decides what the code must do for the spec ids each item names (one marked `settled at 3g` decides nothing); where it and the SPEC's wording differ, the item decides, and its test is a test of a named case.
 
 If an input your `MODE` and gate lines require is missing from your prompt — one of *Always*, SECURITY with `MODE: final-check`, a tracing input with `tracing: on`, an evals input with `evals: on` (TRACE_TREE and EVAL_RESULTS excepted, when your prompt says in one line that there is none) — change nothing and return a failure naming it.
 

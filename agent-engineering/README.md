@@ -11,7 +11,7 @@ This plugin provides the *agent-engineering discipline* that operates across any
 `sdd-flow` is a **permanent fork** of the SDD plugin's content, adapted for orchestrated (subagent-driven) execution. It is the **single source of truth for the flow** and depends on nothing outside this plugin at runtime:
 
 - **Phase bodies** — the complete instruction set each spawned subagent reads lives under `skills/sdd-flow/bodies/` (one file per phase/review/capture step). The orchestrator passes each body **by absolute path** ("read this first"); it never pastes body content into a prompt and never reads from the SDD plugin's cache.
-- **Agents** — the ten routed subagent types ship in `agents/` (`sdd-workhorse` at Sonnet, the eight `sdd-spec-*-specialist` agents at Sonnet, `sdd-critical-reviewer` at Opus). Model routing of every writing and fixing step is carried entirely by agent frontmatter — no runtime model switching. Review steps go first to a second model family through its CLI (3.9.0); the shipped reviewer agents are the fallback.
+- **Agents** — the ten routed subagent types ship in `agents/` (`sdd-workhorse` at Sonnet, the eight `sdd-spec-*-specialist` agents at Sonnet, `sdd-critical-reviewer` at Opus). Model routing of every writing and fixing step is carried by agent frontmatter, with a per-spawn Opus override for the design brief, the spec, every fix, the early trial and the implementer. Review steps go first to a second model family through its CLI (3.9.0); the shipped reviewer agents are the fallback.
 - **Hook** — `hooks/log_subagent_call.py` logs subagent transcripts via a `SubagentStop` hook registered in this plugin's `plugin.json`.
 
 **The SDD plugin is no longer required and need not be installed.** The SDD plugin remains frozen at 2.2.0 as a standalone, human-driven methodology for its external users; this fork diverges from it deliberately so each can evolve independently. Nothing in `sdd-flow` references `/sdd:` commands or the SDD plugin cache.
@@ -23,7 +23,7 @@ Before 1.0.0, `sdd-flow` embedded SDD command bodies at runtime and relied on SD
 ### Architecture (1.0.0)
 
 - **One-level spawning.** Every spawn happens at the orchestrator (main-conversation) level; spawned subagents must not spawn subagents and must not invoke slash commands or skills. Every body is pre-adapted for inline execution. *(Was a platform limit on Claude Code ≤2.1.171; since 2.1.172 the platform allows nesting to depth 5 — the flat design is retained deliberately. See `proposals/nested-subagents-analysis-2026-06-12.md` before refactoring toward nesting.)*
-- **Two-stage specialist panel.** During planning, the orchestrator spawns one specialist subagent per `review_panel:` value in parallel (Stage 1; each writes a `PANEL-FINDINGS-*` file), then one `sdd-critical-reviewer` synthesis subagent reads those files from disk and emits the verdict (Stage 2). The bounded fix-and-re-review loop (max 2 iterations, progress-stall halt) is unchanged.
+- **Two-stage specialist panel.** During planning, the orchestrator spawns one specialist subagent per `review_panel:` value in parallel (Stage 1; each writes a `PANEL-FINDINGS-*` file), then one `sdd-critical-reviewer` synthesis subagent reads those files from disk and emits the verdict (Stage 2). It runs once, with at most one fix (5.19.0).
 - **Reads-only safety net.** Spawned subagents do not spawn in this flow, so there is no nested-subagent counter — the only safety-net signal is file Reads (default trigger >15; >20 for implementation chunks). On trip, the subagent compacts and hands off.
 - **Per-slice authoring default.** The planning body sets `delivery_mode: per-slice` unless the feature yields fewer than 2 genuine vertical slices (then `whole-feature` with a one-line justification). The PARSE default (frontmatter absent → whole-feature) is unchanged for backward compatibility.
 - **Gated AI-agent security review (2.1.0).** Spec frontmatter `agent_security: auto|true|false` gates three hook points: the `agent-security` panel value at Step 3c (spec-level checks), the Agentic-Surface Lens in the Step 4b / per-slice code review (code-level checks), and the OWASP abuse cases the final check (4e.5) verifies as security rules. `auto` resolves by detecting an agentic surface — a model call, a tool/MCP definition, agent memory or a retrieval store, inter-agent messaging, or a model output driving an external action.
@@ -32,6 +32,7 @@ Before 1.0.0, `sdd-flow` embedded SDD command bodies at runtime and relied on SD
 - **One security check at the end (4.1.0).** After every fix has landed, a second model reads each security rule of the spec for a path on which it does not hold; each gap is fixed with a test that fails when its guard is removed, at most two rounds before you decide. The same final check runs the whole suite, reads the tests once more, and repeats the trace and eval checks when their gates are on. Every review passes with no HIGH or MEDIUM finding; LOW findings are listed for you, not fixed.
 - **Tests capped by the named cases; changes beyond the request off (5.2.0).** One real test per case the spec names, a LOW for any other; a change to what input that already worked does stays off unless you opt in to it by name at the design gate.
 - **State model and workflow in the brief (5.1.0). When something a feature changes moves through named states, the brief draws them with the moves that must never happen, and every review compares the code's state writes with that model; when the main scenario branches or has more than one actor, the brief draws it as a flowchart. See [`references/state-model.md`](skills/sdd-flow/references/state-model.md).
+- **Early trial (5.19.0).** When the result depends on something nobody has tried — a model keeping to a prompt, an outside service — the brief names one cheap real trial, and it runs before any code is built ([`phases/early-trial.md`](skills/sdd-flow/phases/early-trial.md)).
 - **A picture of the cycle.** [`docs/sdd-flow-diagram.md`](docs/sdd-flow-diagram.md) draws the stages, what each one does and writes, and every place the flow stops for you.
 - **Progressive disclosure.** `SKILL.md` is a slim orchestrator core; per-phase detail lives in `skills/sdd-flow/phases/` (`setup`, `research`, `planning`, `implementation-whole-feature`, `implementation-per-slice`, `protocols`), read at each phase boundary.
 
@@ -93,7 +94,27 @@ The SDD plugin is **optional and uninstallable** — `sdd-flow` does not need it
 
 ## Status
 
-Version 5.18.0.
+Version 5.19.0.
+
+### What's new in 5.19.0
+
+Three changes from the app-scale comparison of `sdd-flow` with plain Claude Code (BB task CLAUDEPLUG-17). Not yet
+exercised on a real cycle.
+
+- **The spec review ends sooner** (`phases/planning.md` → 3c, 3e.5). The panel runs once, with at most one fix, and
+  never halts; the Codex spec review reads the result. In the comparison the panel's recorded rounds raised no HIGH, and
+  Tier 1's halted after three of them. At 3e.5 only a HIGH stops, after one more fix of the HIGH findings alone, on
+  `## Awaiting Spec Fix Resolution` (was `### Spec Fix Check Halt`, which resume still reads); an open
+  MEDIUM is listed under `### Carried to implementation`, shown at 3g, and passed to the implementers and the 4b reviews
+  as `OPEN_FINDINGS`. The panel proposes an addition only for a safety gap: data loss, exposure, or a false success.
+- **An early trial** (`phases/early-trial.md`, `bodies/early-trial.md`, `bodies/design-brief.md` rule 21). The brief
+  names the untried assumption the result depends on, how to try it, the calls, what passing means, and when to stop —
+  or `None` and why. It runs before any code, in both delivery modes. A trial that fails, or that only the owner can
+  run, stops on `## Awaiting Early Trial`. In the comparison one such trial found a prompt fault the other build shipped.
+- **Opus writes the spec and makes every fix** (3a's planning spawn; 3c, 3e, 3e.5, 3g, 4c, per-slice 4c, 4e.5), by
+  per-spawn override. Planning completion, ADR capture, research and completion stay on Sonnet.
+
+A run stopped on 5.18.0 resumes: a panel that has run counts as run, and a brief with no `## Early trial` has none.
 
 ### What's new in 5.18.0
 
