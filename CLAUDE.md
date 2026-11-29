@@ -39,6 +39,7 @@ agent-engineering/
 │                                   #   refuses all but the handoff's calls past the limit (tests: sdd-flow/scripts/tests/test_context_guard.py)
 ├── docs/sdd-flow-diagram.md        # human-facing picture of the sdd-flow cycle — update it when a step or a stop changes
 ├── docs/sdd-lite-diagram.md        # human-facing picture of sdd-lite (which path, the run, what it keeps) — update it when a step or a stop changes
+├── docs/sdd-core-diagram.md        # human-facing picture of sdd-core (which path, the run, one slice, the stops, resuming, what it keeps) — update it when a step or a stop changes
 ├── docs/observability-diagram.md    # picture of the tracing-and-evals proposal (proposals/observability-and-evals-2026-10-04.md) — all four build steps exist: 1 (observability-init), 2 (tracing in sdd-flow), 3 (evals in sdd-flow), 4 (the trace lookup and eval-harvest, 3.13.0); update it when one of them changes
 ├── docs/loop-engineering.md        # where the plugin stands on the four feedback loops (local, CI, integration, production) and what is missing — update it when a piece it lists ships (BB task CLAUDEPLUG-18)
 ├── commands/                       # interactive (depth-0) commands the user runs:
