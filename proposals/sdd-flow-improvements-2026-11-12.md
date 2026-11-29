@@ -179,6 +179,28 @@ A cycle in progress finishes on the version that started it (already the rule si
      templates apply. Preparing it (Tier 1 and Tier 2 scope, acceptance tests, model, reuse of `multimedia-pipeline/`)
      happens in that project, not here. This proposal keeps only the measurements above; the two runs start when that
      preparation is done.
+   Done 2026-11-28 (both builds on Opus 5.5, medium; sdd-flow 5.11.1 at the start, later versions as they were
+   released). Full log: `comparison-inputs/measurements.md` in the AI video marketing project. Render by HyperFrames.
+   - **Acceptance, the owner's tests:** Tier 1 as delivered 35 of 35 (sdd-flow), 22 of 35 (plain: prompt overshoot,
+     3 of 6 renders failed; 35 of 35 on a later run with the prompt unchanged). Tier 2: 8 of 8 both, after a fault in
+     one test was fixed; all Tier 1 tests still passed on both after Tier 2.
+   - **Cost:** elapsed ~46¾ h + ~40¾ h (nights included) against ~1 h + ~1 h 55 min; the owner's messages 60 + 57
+     against 1 + 4; Claude output tokens 3.54 M against 0.18 M (Codex and eval calls not counted).
+   - **Size against the base, tracing included:** +15,060 lines against +5,914 (app source 2,493 / 2,219, tests
+     4,527 / 1,286, SDD documents 3,907 / 61).
+   - **Review time per slice: not tracked**, so that question has no answer.
+   - **Evals:** no re-break of a fixed case on either side; they found prompt faults on both. sdd-flow's Tier 2 cut the
+     judge and dropped one case (owner), plain kept all 17 (lowest judged score 0.25, accepted by the owner).
+   - **What sdd-flow's process bought, as seen:** the spike caught the prompt overshoot in slice 1, and a slice review
+     caught `--out` deleting an input file, which plain shipped in another form (fixed after the verdict).
+   - **What it cost, as seen:** every Tier 1 slice hit the two-round fix cap; a spec rule added by a fix round took
+     three more checks until the owner cut it; the owner cut Tier 2 midway as too large.
+   - **Not like for like:** the owner changed sdd-flow's Tier 2 targets (90 s ceiling, no `launchd`) and accepted
+     additions; sdd-flow's thread read owner-only files between the tiers; "plain" followed the owner's global
+     instructions (Codex reviews); one project, one run per build.
+   - **Owner's verdict:** plain's code (Build B) becomes the pipeline. "It's not necessarily that I'm picking B, but
+     it's more that I'm rejecting sdd-flow in its current state"; a trimmed-down skill, sdd-core, is to manage the
+     life cycle instead.
 
 ## Suggested order
 
