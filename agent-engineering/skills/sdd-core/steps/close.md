@@ -11,7 +11,7 @@ A fresh session. Read `SKILL.md`, the brief, `progress.md`, this file and `refer
 
 ## 9. Close-out, in this order
 
-First set `Slice`-style line `Close-out: open, base <HEAD>` in `progress.md`, and before each step the files it may touch under `Next:`; check each output before writing it. A code edit at any point gets one check (next free `-check<N>`) and sends this back to 1, a new S6 included.
+Only when every slice of the brief has its commit; else the next slice. First set the line `Close-out: open, base <HEAD>` in `progress.md`, and before each step the files it may touch under `Next:`; check each output before writing it. A code edit at any point gets one check (next free `-check<N>`; none for an approved cut's removal) and sends this back to 1, a new S6 included.
 
 1. If code changed since the last slice commit: the affected `Try it` steps, then S4, then growth and S5, as in `steps/build.md` → *The gate* 1–3.
 2. Suite and `Checks:` green on this code.
@@ -20,7 +20,7 @@ First set `Slice`-style line `Close-out: open, base <HEAD>` in `progress.md`, an
 5. **Records that last.** `cross-cutting-adr` for each entry under `Decision records to write` (its Trigger E: pre-approved); a binding decision that is not listed is shown to the owner in the report, not written. Glossary terms (`SDD/UBIQUITOUS_LANGUAGE.md`). The tier plan (`when/tiers.md`). User docs. Ledger: the end review's lines; a bug fix's `close` (`when/bugfix.md`). Brief: `Status: shipped [date]`, its `Trial:` and accepted faults current.
 6. Commit all of it, the end review's fixes included: `close-out`, `Verified:`.
 7. A tier: `sync --shipped`.
-8. Delete from `RECORDS` everything but the latest counted review of each slice and of the end review; `progress.md` last. (Those kept are for `/retro`; step 1 of the next sdd-core build in this checkout deletes those of shipped briefs.)
+8. Delete from `RECORDS` everything but the latest counted review of each slice and of the end review; `progress.md` is deleted too, last. (Those kept are for `/retro`; step 1 of the next sdd-core build in this checkout deletes those of shipped briefs.)
 
 ## Report
 

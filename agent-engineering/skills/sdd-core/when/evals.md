@@ -8,7 +8,7 @@ An eval puts a written example to the application for real and checks what comes
 - Prefer hard. Split a behaviour: the rule part hard, the rest judged.
 - One line per eval: the case it checks, its slice, what passes or what 5, 3 and 1 look like. Few, each earning its place: every case runs three times per review, a judged one at two calls each.
 - A behaviour shown only some of the time fails a hard eval. That is the point: make it dependable or change the promise.
-- The eval files have rows in `What changes where` (`evals/run.py`, `evals/task.py`, `evals/cases.jsonl`, the test, `evals/checks.py` if used, each when new) and lines in the budget. `growth.py` leaves out lines equal to the template's in a new rendered file; estimate what you fill in. Set-up, when the `Eval command` row of `SDD/OBSERVABILITY.md` is missing, blank or `—`, belongs to the first slice with an eval.
+- The eval files have rows in `What changes where` (`evals/run.py`, `evals/task.py`, `evals/cases.jsonl`, the test, `evals/checks.py` if used, each when new) and lines in the budget. `growth.py` leaves out, in a new file whose first line is the template's, the lines equal to the template's (as often as they stand there); estimate the rest. Set-up, when the `Eval command` row of `SDD/OBSERVABILITY.md` is missing, blank or `—`, belongs to the first slice with an eval.
 
 ## Building
 
@@ -69,7 +69,7 @@ Model unreachable twice, so there is no run for this code: `retry` or `accept un
 
 ## For the reviewer
 
-Never make an eval run; `--self-test` is fine. Read the results document, its `.json` and the last line given to you.
+Never make an eval run; `--self-test` is fine. Read the results document, its `.json` and the last line given to you; given `eval run unavailable`, skip what needs them.
 
 - Every case in scope (this slice's and earlier ones; all, in the end review) has a row; a hard one passed. A hard case that failed is a product finding: HIGH for a wrong fact or a broken security rule, else MEDIUM; say never passed or `k of 3`. If the failed output is right, it is a check defect: say which answer to accept; rate by the table. A judged case needs a score on each run; a score is never a finding.
 - The cases in `evals/cases.jsonl` are the brief's `E` lines: same behaviour, kind and rubric; `requirement` names the brief's case. A check that asks less, a missing case, or one added that the brief does not have: product, MEDIUM. Compared with the base, any case removed or made easier (in `checks.py` too) without a `Test changes` line whose brief line requires it: test, HIGH.

@@ -28,7 +28,7 @@ WORK IN PROGRESS        CONTEXT ~40%             CLEAR SESSION         FRESH STA
 ```
 
 - **Compact**: when context approaches 40%, run one of the four compact commands. Each writes exactly one file under `SDD/.records/compacted/` and records that file's path in `SDD/.records/progress.md` (the one exception: `/adhoc-compact`'s Skip option, which hands you the path to pass to this command instead).
-- **With an open `sdd-core` build** none of this picture applies: step 0 below does.
+- **With an open `sdd-core` build** none of this overview applies, the picture and the lines around this one included: step 0 below does.
 - **Commit (optional)**, never during an open `sdd-core` build (it commits each slice itself, after review; save it with `checkpoint`): `/commit` saves work before the session is cleared. Do **not** commit implementation work while an `sdd-flow` run is implementing a feature — the flow commits each slice or feature once, after its review, and a commit made earlier puts unreviewed code into history and splits that one commit in two.
 - **Clear**, then **Continue**: `/agent-engineering:continue` in a fresh session reads `progress.md` and the compaction file it names. Use the prefix — the `sdd` plugin ships an older `/continue` that looks in a different place.
 

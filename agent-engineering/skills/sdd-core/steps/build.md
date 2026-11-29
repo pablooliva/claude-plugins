@@ -28,7 +28,7 @@ For each new reader (arguments, environment, files and names, another tool's out
 2. Match names by equality or an anchored full match, never a prefix or glob.
 3. "None" only from the exit status the tool documents for it; any other failure is an error.
 4. Decide symlinks on purpose: refused in a new reader when the brief is silent, or resolved, checked inside its folder, and the resolved path used. Two inputs that can name one file are compared by resolved path before anything is written.
-5. Every exception at the boundary (missing, a folder, bad encoding, malformed, duplicate key, depth or digit limits) ends in the brief's outcome, never a traceback.
+5. Every exception at the boundary (missing, empty, a folder, bad encoding, malformed, duplicate key, depth or digit limits) ends in the brief's outcome, never a traceback; where the brief is silent, one clear error and a failing exit.
 6. An error names the field, rule and place, never the rejected value or an exception's text. A name you must show has its control characters escaped.
 7. Write to a temporary file in the same folder, then rename. Hold a lock where two runs can update one file.
 
@@ -42,11 +42,11 @@ For each new reader (arguments, environment, files and names, another tool's out
 
 ## The gate, in this order
 
-A code edit at any point goes back to 1. Record each result (`SKILL.md`, *Gate results*).
+Finish one step, its owner's reply included, before the next. A code edit at any point goes back to 1. Record each result (`SKILL.md`, *Gate results*).
 
 1. **`Try it`.** Run each step that is local, free and needs no person: scratch output outside the repository, five minutes a command. A step that calls a real model or paid service, or that you cannot tell, is left to the owner. A result unlike `You should see` is a product finding: fix it and have the fix checked before the commit; still unlike it, S4, where `accept` is possible. One fix, one check (next free `-check<N>`; the prompt states what was seen); a HIGH open after it goes to S4. An accepted mismatch is recorded with its `Try it` line and not raised again while both stand. The same at close-out.
 2. **S4** for each HIGH still open, from either the review or `Try it`, except one the owner already accepted (it stays `open` for the ledger).
-3. **Growth.** `python3 FLOW/scripts/growth.py --base <feature base> --brief <brief>`. Exit 0 and `Over budget: yes` → S5. Any other exit, or no such line: nothing was measured; repair the command or the budget's lines and run it again. The file count only informs.
+3. **Growth.** `python3 FLOW/scripts/growth.py --base <feature base> --brief <brief>`. Exit 0 and `Over budget: yes` → S5. Exit 0 and `Over budget: no` → go on. Any other exit, or neither line: nothing was measured; repair the command or the budget's lines and run it again. The file count only informs.
 4. **Green.** Suite and `Checks:` on this code (SKILL.md, *Nothing is committed red*).
 5. **Ledger.** One call when the chain is settled; `files` in order, paths from the root, only those this slice produced and counted:
 
@@ -57,7 +57,7 @@ A code edit at any point goes back to 1. Record each result (`SKILL.md`, *Gate r
    ```
 
    `classes`: from the `classes` list of `SDD/defects-setup.json`, read as data; left out when none fits or there is no file (stored `unclassified`; name it in the report). `checks`: for a finding the chain ends fixed. A refusal or a `not written` line goes in the pause message and never stops the commit. No review counted (an S4 `accept` of "not reviewed"): no call.
-6. **Brief and commit.** What the owner decided goes in the brief. Record the file to keep (the latest counted one). Commit the slice's files, the brief, and the ledger files: `slice <n>`, `Verified:`. Then prune: delete this slice's other review files, prompts, logs, return files, void copies and SDD copies, and all eval results but the latest run of record.
+6. **Brief and commit.** What the owner decided goes in the brief. Record the file to keep (the latest counted one). Commit the slice's files, the brief, and the ledger files: `slice <n>`, `Verified:`. Then prune: delete this slice's other review files, prompts, logs, return and exit files, void copies and SDD copies, and all eval results but the latest run of record.
 
 ## S3 — the pause
 
