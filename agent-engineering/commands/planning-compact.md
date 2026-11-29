@@ -2,6 +2,10 @@
 
 Interactive entry point for compacting an active **planning** phase. The full instruction set lives in this plugin's `sdd-flow` skill and is shared with the orchestrated flow — this command runs it in your own session instead of a spawned subagent.
 
+## 0. Open sdd-core build
+
+**First, before reading or writing anything else, look for an open `sdd-core` build:** a `SDD/briefs/BRIEF-*.md` with `Flow: sdd-core` that is `draft`, `approved`, or `shipped`, whose `SDD/.records/core/[###]-[name]/progress.md` is in this checkout and holds no `Stopped:` line. None → everything below works as it always has. With one, go on only when an unfinished `sdd-flow` cycle is in its **planning** phase, **and** this session worked on that cycle and holds none of the open build's changes. Otherwise write nothing, say that this command belongs to `sdd-flow`, and point to `/adhoc-compact`, which saves the build.
+
 ## 1. Resolve the body path
 
 Resolve `SKILL_ROOT` = this plugin's `skills/sdd-flow` directory, in this order:

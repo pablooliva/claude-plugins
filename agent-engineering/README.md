@@ -42,6 +42,7 @@ Before 1.0.0, `sdd-flow` embedded SDD command bodies at runtime and relied on SD
 
 - **`sdd-flow`** — Self-contained end-to-end SDD lifecycle orchestration (see above).
 - **`sdd-lite`** — A light alternative to `sdd-flow` for work whose requirements can be settled in one short interview. Builds in the main conversation with no subagents: an interview only for what is open, a one-page brief of your decisions that you approve (the one gate), the build with tests, one Codex review of every change (and one check of its fixes, no further rounds), and a close-out that keeps the records later cycles read: a decision record through `cross-cutting-adr` when a choice binds later work, glossary updates, and the brief under `SDD/briefs/`. Writes no research, spec, slices, site counts, review reports or run logs. Tells you to switch to `sdd-flow` when the requirements stay unclear or the work needs slices. `/sdd-lite <task>`. [`docs/sdd-lite-diagram.md`](docs/sdd-lite-diagram.md) draws its steps, its stops, and when to pick it over `sdd-flow`.
+- **`sdd-core`** — A lean flow between `sdd-lite` and `sdd-flow`, for work that needs slices, delivery tiers, checked model answers, or security rules. No subagents, research document, spec or plan: an interview, one two-page brief you approve (on risky work, after a Codex review of it), an early trial when something is untried, then each slice built in a fresh session with tests, reviewed by Codex with one check of its fixes, and committed locally after the whole suite passes; you see a short pause after each slice. Larger or risky work gets one review of the whole at the end. Six kinds of stop, each answerable without reading code; `/sdd-core continue [###]` picks the work up in a fresh session and `checkpoint` saves it at any time. Its size is capped by a test (`core-size.txt`). **Untried on a real change so far**; `sdd-flow` and `sdd-lite` are unchanged by it. Design and decisions: [`proposals/sdd-core-2026-11-28.md`](../proposals/sdd-core-2026-11-28.md).
 - **`cross-cutting-adr`** — Captures cross-cutting architectural decisions as numbered ADRs under `SDD/adr/`. Triggers on comparison-with-selection patterns, explicit invocation, or ambient detection. Operationalizes Principle 3 (Living Documentation).
 - **`improve-claude-md`** — Audits `CLAUDE.md`/`AGENTS.md` and `CLAUDE.local.md` to strip discoverable content and concentrate on preferences, behavioral nudges, and corrections. Mirrored from [pablooliva/claude-skills](https://github.com/pablooliva/claude-skills).
 - **`ai-agent-security-review`** — Adversarial security review of **agentic** systems against the OWASP AI Agent Security Cheat Sheet (tool least-privilege, prompt-injection defense, memory/context security, human-in-the-loop for high-impact actions, output guardrails, monitoring, multi-agent trust, data protection, adversarial validation). Runs standalone on a spec, research doc, diff, or codebase; the same vendored control catalog (`skills/ai-agent-security-review/references/owasp-ai-agent-controls.md`) is what `sdd-flow` consumes at its three gated hook points. Distinct from classical appsec, which stays with the `security` panel value and `/critical-review`.
@@ -66,7 +67,7 @@ These are **interactive commands you run yourself** (depth 0, so they may delega
 - **`/prompt-doctor`** — Manual entry point for the `prompt-doctor` skill. Takes a pasted prompt, a file path, or the last draft in the conversation.
 - **`/research-clarify`** — Structured interview that externalizes your design concept before any codebase research. Satisfies the `sdd-flow` Step 1.5 clarification gate. On a next-tier cycle it interviews for feedback on the tier already shipped instead.
 - **`/critical-review`** — Standalone adversarial review of a research doc, spec, or implementation.
-- **`/continue`** — Resume a session after any of the four compact commands below: loads the compaction file that `progress.md` names (under `SDD/.records/compacted/`), or the one whose path you pass, and continues from its `## Continuation Priorities`.
+- **`/continue`** — Resume a session after any of the four compact commands below (with an open `sdd-core` build in the checkout, it runs `/sdd-core continue`, and `/adhoc-compact` saves that build instead of writing a compaction file): loads the compaction file that `progress.md` names (under `SDD/.records/compacted/`), or the one whose path you pass, and continues from its `## Continuation Priorities`.
 - **`/adhoc-compact`** — Generic mid-phase compaction, for ad-hoc or follow-up work. Detects an active SDD phase and redirects to the phase-specific command below.
 - **`/research-compact`**, **`/planning-compact`**, **`/implementation-compact`** — Phase-specific compaction. Thin wrappers that read `sdd-flow`'s own compaction bodies (`skills/sdd-flow/bodies/<phase>-compact.md`) and run them interactively, so a manual compaction produces the same artifact an orchestrated run would — no second copy of the templates to drift.
 - **`/commit`** — Commit conventions (no co-author attribution), including atomic per-slice commits.
@@ -94,7 +95,23 @@ The SDD plugin is **optional and uninstallable** — `sdd-flow` does not need it
 
 ## Status
 
-Version 5.20.0.
+Version 5.21.0.
+
+### What's new in 5.21.0
+
+A new skill, `sdd-core`. `sdd-flow` and `sdd-lite` do not change. Built from the approved proposal
+`proposals/sdd-core-2026-11-28.md`; not yet used on a real change, and whether it beats plain Claude Code is untested.
+
+- **One brief, then slices.** The brief (120 lines at most) holds your decisions, named cases, failure cases, security
+  rules, a growth budget and the slices. Each slice is built in a fresh session, reviewed by Codex with one check of the
+  fixes, and committed once the suite and checks are green.
+- **Six stops:** brief approval, a failed trial, the pause after a slice, a problem still open after the check, growth
+  over budget, and accepting judged answers. Approving the brief also allows local commits; nothing is pushed.
+- **One handoff file.** `SDD/.records/core/[###]-[name]/progress.md` is checked against git, which wins. `/adhoc-compact`,
+  `/continue` and the three phase compact commands look for an open `sdd-core` build first; with none they work as before.
+- **A size ratchet.** `scripts/tests/test_core_size.py` fails when the skill's core passes its recorded size, 51,200
+  bytes, or the size on `main`.
+- `cross-cutting-adr`'s Trigger E and `retro`'s evidence list name `sdd-core`.
 
 ### What's new in 5.20.0
 

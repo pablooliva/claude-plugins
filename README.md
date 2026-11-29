@@ -36,7 +36,7 @@ Context management for Claude Code as a personal agent. PACE keeps Claude operat
 - `/continue` — reloads that state in a new session
 - `/commit` — saves work to version control
 
-### 3. Agent Engineering — v5.20.0
+### 3. Agent Engineering — v5.21.0
 
 Cross-cutting skills and commands for disciplined AI-assisted software development, based on JD Forsythe's [10 Claude Code Principles](https://jdforsythe.github.io/10-principles/). It provides both cross-cutting guardrail skills that compound quality over time (each independently usable in any session) **and** `sdd-flow`, a self-contained SDD lifecycle orchestrator. As of 1.0.0, `sdd-flow` is a permanent fork of the SDD methodology — it ships its own agents, hooks, and phase bodies, so the `sdd` plugin is **not** required at runtime.
 
@@ -104,6 +104,7 @@ Cross-cutting skills and commands for disciplined AI-assisted software developme
 - `rephrase` skill — restates an end-of-work report as Done / Pending / Blocking / Next, without adding facts or doing new work
 - `show-me` skill — `/show-me` explains the current topic with the smallest picture that makes the point (a call tree, a file tree, a diff of either, a Mermaid diagram, or one HTML page shown inline in BB); adapted from [humanlayer/skills](https://github.com/humanlayer/skills)
 - `sdd-lite` skill — the light path: an interview only for what is open, one approved brief, the build in the main conversation, one Codex review of every change, and a close-out of decision records, glossary and brief; points to `sdd-flow` when the work needs it ([diagram](agent-engineering/docs/sdd-lite-diagram.md))
+- `sdd-core` skill — the middle path, for sliced, tiered or risky work: one two-page brief you approve, each slice built in a fresh session with tests, reviewed by Codex and committed locally, a pause after each, and few records
 - `worth-building` skill — asks whether the work should be built as planned at all: the cheapest test that could kill the idea, the ceiling, the budget, and a tripwire; one verdict (proceed / reorder / shrink / stop)
 - `simplicity-challenge` skill — cuts a proposal down before it is built: smallest useful version, cuts and deferrals by tier (POC-plus / Standard / Full) with their costs, and what was kept for safety; removes or defers only
 - `ai-agent-security-review` skill — adversarial review of agentic systems against the OWASP AI Agent Security Cheat Sheet (tool least-privilege, prompt injection, memory security, human-in-the-loop, output guardrails, multi-agent trust, adversarial testing); runs standalone, and the same vendored catalog gates three hook points inside `sdd-flow`

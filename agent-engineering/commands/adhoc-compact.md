@@ -4,6 +4,13 @@ GENERIC SESSION COMPACTION
 
 Context is getting high during work. Create a lightweight compaction record to preserve your progress while freeing up context. Use this for smaller tasks, follow-up work, or when phase-specific compaction is overkill.
 
+## Open sdd-core Build
+
+**First, before reading or writing anything else, look for an open `sdd-core` build:** a `SDD/briefs/BRIEF-*.md` with `Flow: sdd-core` that is `draft`, `approved`, or `shipped`, whose `SDD/.records/core/[###]-[name]/progress.md` is in this checkout and holds no `Stopped:` line. None → everything below works as it always has. With one:
+
+- **This session worked on it, and nothing in the next bullet holds** → do what its `checkpoint` does (the `sdd-core` skill → *Start*): bring that build's `progress.md` up to date, `Notes:` included, keeping a pending `Awaiting:`; commit nothing; tell the user to clear and run `/sdd-core continue [###]`. Write no compaction file and nothing in `SDD/.records/progress.md`. Stop here.
+- **The session was about something else, or an `sdd-flow` cycle is unfinished too, or several builds are open** → ask the user which to save. A build → as above. Anything else → go on below.
+
 ## IMPORTANT: Active Phase Detection
 
 **Before proceeding, check if an SDD development phase is currently active.**

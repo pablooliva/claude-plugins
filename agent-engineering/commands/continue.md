@@ -28,7 +28,8 @@ WORK IN PROGRESS        CONTEXT ~40%             CLEAR SESSION         FRESH STA
 ```
 
 - **Compact**: when context approaches 40%, run one of the four compact commands. Each writes exactly one file under `SDD/.records/compacted/` and records that file's path in `SDD/.records/progress.md` (the one exception: `/adhoc-compact`'s Skip option, which hands you the path to pass to this command instead).
-- **Commit (optional)**: `/commit` saves work before the session is cleared. Do **not** commit implementation work while an `sdd-flow` run is implementing a feature — the flow commits each slice or feature once, after its review, and a commit made earlier puts unreviewed code into history and splits that one commit in two.
+- **With an open `sdd-core` build** none of this picture applies: step 0 below does.
+- **Commit (optional)**, never during an open `sdd-core` build (it commits each slice itself, after review; save it with `checkpoint`): `/commit` saves work before the session is cleared. Do **not** commit implementation work while an `sdd-flow` run is implementing a feature — the flow commits each slice or feature once, after its review, and a commit made earlier puts unreviewed code into history and splits that one commit in two.
 - **Clear**, then **Continue**: `/agent-engineering:continue` in a fresh session reads `progress.md` and the compaction file it names. Use the prefix — the `sdd` plugin ships an older `/continue` that looks in a different place.
 
 | Compact command | File it writes (under `SDD/.records/compacted/`) |
@@ -41,6 +42,14 @@ WORK IN PROGRESS        CONTEXT ~40%             CLEAR SESSION         FRESH STA
 All four templates carry the same `## Continuation Priorities` section — **Essential Files to Reload**, **Current Focus**, and a numbered priority list — and that section is what this command resumes from.
 
 ## Process
+
+### 0. Open sdd-core Build
+
+**First, before reading or writing anything else, look for an open `sdd-core` build:** a `SDD/briefs/BRIEF-*.md` with `Flow: sdd-core` that is `draft`, `approved`, or `shipped`, whose `SDD/.records/core/[###]-[name]/progress.md` is in this checkout and holds no `Stopped:` line. None → everything below works as it always has. With one:
+
+- **A file path was given with the command** → load it as below, for separate work. If its task is the open build, say so and run `/sdd-core continue [###]` instead.
+- **Several open builds, or other work waiting too** (a compaction `SDD/.records/progress.md` records, any unfinished `sdd-flow` cycle) → ask which. The build → `/sdd-core continue [###]`; the flow → run `/sdd-flow continue`, its pending stop intact; a recorded compaction → go on below.
+- **Otherwise** → run `/sdd-core continue [###]`; its reviews and stops hold. Do nothing below.
 
 ### 1. Load Progress and Compaction Files
 

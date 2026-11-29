@@ -148,6 +148,15 @@ agent-engineering/
 │   │                       #   No subagents and no process records; reads sdd-flow/references/test-integrity.md §1, simplicity-challenge/references/tiers.md → Beyond the request,
 │   │                       #   and for a risky change security-verification.md §3 + test-integrity.md §8 (scratch copy via sdd-flow/scripts/snapshot.py) by path;
 │   │                       #   its brief's `## Builds on` names the code a change extends and every new file (the light form of fit-lens.md §5)
+│   ├── sdd-core/           # user-invoked middle path (5.21.0, from proposals/sdd-core-2026-11-28.md): interview → two-page brief (SDD/briefs/, `Flow: sdd-core`) →
+│   │                       #   optional early trial → one fresh session per slice (build, Codex review, one check, gate, local commit, pause) → end review → close-out.
+│   │                       #   No subagents. SKILL.md (loop, stops, progress.md, resume), steps/, references/review.md (what Codex reads), when/ (read only when the
+│   │                       #   brief calls for it). Calls sdd-flow's scripts and eval templates in place, never copies; never uses second-model-review.py's `prompt`.
+│   │                       #   Its short rules on tests, severity, fit, hostile input, security, evals, tracing and states are deliberate second versions of
+│   │                       #   sdd-flow's references (the proposal's section 8 lists them): a fix in one may be needed in the other.
+│   │                       #   core-size.txt + scripts/tests/test_core_size.py: the size ratchet (core ≤ 51,200 bytes, when/ ≤ 24 KB, never above `main`);
+│   │                       #   it may shrink, not grow — raising a number is the owner's decision. A new stop or record needs the owner's yes.
+│   │                       #   adhoc-compact, continue and the three phase compact commands check for an open sdd-core build first — change one, check all five
 │   ├── cross-cutting-adr/, improve-claude-md/,
 │   │                       #   bb-worktree-init/, worktree-merge/
 └── README.md
