@@ -49,18 +49,18 @@ The spec can overrule the detection in either direction: `tracing:` and `evals:`
 
 ## Three commands, run at three different times
 
-Tracing and evals are not one thing you switch on. The work is split across three commands — each is a skill you start by typing its name — and you run them at different points in an application's life. `/sdd-flow` is the one you already use; the other two are new, and you run them yourself, outside an `/sdd-flow` cycle.
+Tracing and evals are not one thing you switch on. The work is split across three commands — each is a skill you start by typing its name — and you run them at different points in an application's life. `/sdd-flow` is the one you already use; the other two are new, and you run them yourself, outside an `/sdd-flow` cycle (`/observability-init` also at its design gate).
 
 | | Command | When you run it | What it does |
 |---|---|---|---|
-| 1 | `/observability-init` | **Once per application, ever** — not once per cycle. At a moment when no `/sdd-flow` cycle is running: for a new application, right after its first cycle finishes | Puts the tracing plumbing into the application: the one module that sends traces, the kill switch, and a test that fails if an entry point is not traced |
+| 1 | `/observability-init` | **Once per application, ever** — not once per cycle. At a moment when no `/sdd-flow` cycle is running, or while one waits at its design gate: for a new application, right after its first cycle finishes | Puts the tracing plumbing into the application: the one module that sends traces, the kill switch, and a test that fails if an entry point is not traced |
 | 2 | `/sdd-flow` | Every time you build a feature or a tier, as you do today | Uses that plumbing while it builds: adds tracing for what each slice adds, checks what really ran against the plan, and writes and runs the evals |
 | 3 | `/eval-harvest` | After you have used what was built for a while | Looks at the real runs that went wrong and offers them to you as new eval cases, so the next round of building is tested against them |
 
-**Why step 1 is never run in the middle of a cycle.** `/sdd-flow` decides when you approve the design brief whether the application has the foundation, writes the spec to match, and keeps that answer until the cycle ends. When a feature calls a model and the foundation is missing, the brief recommends running it before you approve — that is the last moment it counts for this cycle. Plumbing installed after approval changes nothing until the next cycle starts. And it cannot be run on an empty repository: it wires up the framework and entry points it finds, so there has to be something to find.
+**Why step 1 is never run in the middle of a cycle.** `/sdd-flow` decides when you approve the design brief whether the application has the foundation, writes the spec to match, and keeps that answer until the cycle ends. **The design gate is the one exception:** when the foundation is missing and the application is Python with something worth tracing, the brief reminds you, and you may run it there before you approve — the last moment it counts for this cycle. It leaves the cycle's own uncommitted files alone; you commit the tracing change by itself, so it lies before the commit the feature's reviews and growth count start from, and then answer the gate. At a re-plan's gate it refuses, because that commit may already be recorded. Plumbing installed after approval changes nothing until the next cycle starts. And it cannot be run on an empty repository: it wires up the framework and entry points it finds, so there has to be something to find.
 
 - **An existing application:** run it once, any time before the next cycle.
-- **A new application, starting from nothing:** run `/sdd-flow` on the idea as usual and build its first tier. Nothing about tracing is done or asked for in that cycle. When the cycle is finished, run `/observability-init` once; it instruments what the first cycle built. Every later cycle is traced from its research step on, with no further setup. The only cost is that the first cycle is built without trace checks or evals — a reason to keep the first tier small, not a reason to build an artificial skeleton.
+- **A new application, starting from nothing:** run `/sdd-flow` on the idea as usual and build its first tier. No tracing is done in that cycle; if the feature calls a model, its brief says that its answers will not be checked. When the cycle is finished, its report reminds you, if what it shipped has something worth tracing: run `/observability-init` once; it instruments what the first cycle built. Every later cycle is traced from its research step on, with no further setup. The only cost is that the first cycle is built without trace checks or evals — a reason to keep the first tier small, not a reason to build an artificial skeleton.
 
 The diagram is the same three commands on a timeline. Step 1 happens once. Steps 2 and 3 repeat: build a tier, use it, harvest what went wrong, build the next tier.
 
@@ -84,7 +84,7 @@ What tracing and evals add to each step of the cycle. Steps they do not touch ar
 
 ```mermaid
 flowchart TD
-    s0["Before each brief draft — looks for<br/>the tracing foundation"]:::orch --> brief("2.5a Design brief<br/>first reading of both gates<br/>evals: one Key decision, how quality is judged<br/>no foundation: recommends /observability-init")
+    s0["Before each brief draft — looks for<br/>the tracing foundation"]:::orch --> brief("2.5a Design brief<br/>first reading of both gates<br/>evals: one Key decision, how quality is judged<br/>no foundation, something to trace:<br/>reminds you of /observability-init")
     brief --> gate["2.5b Design gate — STOP<br/>evals: you approve how quality is judged<br/>on approval: looks once more and records it"]:::stop
     gate --> spec("3a Specification<br/>tracing: planned call graph, traced nodes marked,<br/>each slice names its nodes<br/>evals: eval cases written out,<br/>each slice names its evals")
     spec --> bind["3c — both gates settled from the finished spec<br/>and recorded in progress.md"]:::orch

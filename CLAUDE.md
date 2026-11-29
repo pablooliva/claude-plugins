@@ -125,7 +125,7 @@ agent-engineering/
 │   ├── improve-codebase-architecture/  # user-invoked survey of existing code for deepening candidates;
 │   │                       #   references/codebase-design.md is the plugin's ONE depth standard
 │   │                       #   (sdd-flow panel-specialist §4.5 + planning.md mirror it — change together)
-│   ├── observability-init/ # user-invoked, once per application, never during an sdd-flow cycle: installs the tracing
+│   ├── observability-init/ # user-invoked, once per application, never during an sdd-flow cycle except at its design gate (Step 1; never a re-plan's): installs the tracing
 │   │                       #   foundation from templates/ (Python only) and proves it on the app;
 │   │                       #   foundation includes a hook that records every call to the app's own functions (Python 3.12+),
 │   │                       #   the arguments of a call that failed (off with TRACE_FAILURE_VALUES=off), and a trace lookup
