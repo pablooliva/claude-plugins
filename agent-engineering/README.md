@@ -95,7 +95,14 @@ The SDD plugin is **optional and uninstallable** — `sdd-flow` does not need it
 
 ## Status
 
-Version 5.21.0.
+Version 5.21.1.
+
+### What's new in 5.21.1
+
+`sdd-core`'s reviewer is told what fit means, not only how to rate it. `references/review.md` now carries
+`sdd-flow`'s four fit questions (does the change match the code around it, reuse what exists, could it be smaller,
+will the next change find it in one place) and the three kinds of code that only hide a failure. Ratings are
+unchanged. The core size ratchet goes from 45,002 to 45,662 bytes. Not yet exercised on a real build.
 
 ### What's new in 5.21.0
 
