@@ -95,7 +95,15 @@ The SDD plugin is **optional and uninstallable** — `sdd-flow` does not need it
 
 ## Status
 
-Version 5.21.1.
+Version 5.21.2.
+
+### What's new in 5.21.2
+
+`sdd-core` reminds you of `/ai-agent-security-review` when a brief is ready for approval and the work touches an
+agent's tools or prompts. sdd-core's own security rules do not cover the OWASP AI-agent threats (prompt injection,
+tool scope, memory, approval before high-impact actions); `sdd-flow` checks them through its `agent_security` gate.
+The reminder is optional, like the others there: never run, waited for or recorded. The diagram shows it. The core
+size ratchet goes from 45,662 to 45,751 bytes.
 
 ### What's new in 5.21.1
 

@@ -94,6 +94,7 @@ Run `python3 FLOW/scripts/second-model-review.py resolve` (is there a Codex?) an
 - `/worth-building <brief>`
 - `/simplicity-challenge <brief>` (it cannot mark which cuts touch your decisions)
 - `/show-me`
+- `/ai-agent-security-review <brief>`, when the work touches an agent's tools or prompts
 - Before slice 1 only, with no `SDD/OBSERVABILITY.md`, the first that applies:
   (a) not Python, a model in the feature: *This application is written in [language], and tracing exists only for Python, so this build will not check what the model really answers.*
   (b) Python with something to trace today (a server, a scheduled job, a queue consumer, or a command that calls another system, a model included): *This application has no tracing, so a failed request can't be looked up afterwards. Run `/observability-init` before you approve if you want it; I look again when you approve.* With a model in the feature, also: *Without it, this build will not check what the model really answers.*

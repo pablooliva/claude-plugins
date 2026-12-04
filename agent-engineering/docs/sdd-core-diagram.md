@@ -31,7 +31,7 @@ flowchart TD
     ask --> brief("2 — Brief, about two pages<br/>part 1 for you: decisions, left out,<br/>beyond the request, growth budget<br/>part 2 for the builder: cases, failure cases,<br/>security rules, files, slices")
     brief -- "risky work" --> rb["Codex reviews the brief, once"]:::other
     rb --> s1
-    brief -- "ordinary work" --> s1["S1 — you approve the brief<br/>changes beyond the request stay off:<br/>opt in B1 to turn one on<br/>optional reminders: /worth-building,<br/>/simplicity-challenge, /show-me,<br/>/observability-init"]:::stop
+    brief -- "ordinary work" --> s1["S1 — you approve the brief<br/>changes beyond the request stay off:<br/>opt in B1 to turn one on<br/>optional reminders: /worth-building,<br/>/simplicity-challenge, /show-me,<br/>/ai-agent-security-review, /observability-init"]:::stop
     s1 -- "answers or changes,<br/>or tracing appeared or went:<br/>new revision" --> brief
     s1 -- "approve" --> c1["Commit: approved"]:::commit
     c1 -- "a round was open<br/>(after a cut)" --> back("back to that round,<br/>from the same base")
